@@ -1,0 +1,8 @@
+import { useLayoutEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+
+export default function Hero() {
+  const root = useRef(null)
+  useLayoutEffect(() => { const ctx = gsap.context(() => { gsap.from('.hero-in', { opacity: 0, y: 34, stagger: .11, duration: .9, ease: 'power3.out' }) }, root); return () => ctx.revert() }, [])
+  return <section id="home" className="hero" ref={root}><div className="grid-lines" /><div className="hero-copy"><div className="eyebrow hero-in"><i /> COMMERCIAL TECHNOLOGY PARTNER · COIMBATORE</div><h1 className="hero-in">Hardware that<br /><em>keeps business</em><br />moving.</h1><p className="hero-in">Enterprise-grade Lenovo hardware and dedicated commercial support, engineered around the way your teams work.</p><div className="hero-actions hero-in"><a className="btn btn-red" href="#quote">Start a conversation <span>→</span></a><a className="btn btn-quiet" href="#hardware">Explore Lenovo hardware</a></div></div><div className="hero-art hero-in"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="device"><div className="device-screen"><div className="screen-ui"><span /><span /><span /></div></div><div className="device-base" /></div><div className="detail-card official"><span className="mini-mark">L</span><p>Official Commercial<br />Distributor for <b>LENOVO</b></p></div><div className="detail-card since"><b>1998</b><span>Serving corporations<br />with conviction.</span></div><div className="hero-index">01 / 04</div></div><div className="hero-foot hero-in"><span>SCROLL TO DISCOVER</span><span className="scroll-line" /><span>ENTERPRISE SYSTEMS, HUMAN SUPPORT.</span></div></section>
+}
